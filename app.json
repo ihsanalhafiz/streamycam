@@ -8,7 +8,15 @@
     "userInterfaceStyle": "dark",
     "plugins": [
       "react-native-vlc-media-player",
-      "./plugins/withVlcAndroidFix"
+      "./plugins/withVlcAndroidFix",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 26
+          }
+        }
+      ]
     ],
     "ios": {
       "supportsTablet": true,
