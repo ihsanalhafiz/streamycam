@@ -7,7 +7,8 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
     "plugins": [
-      "react-native-vlc-media-player"
+      "react-native-vlc-media-player",
+      "./plugins/withVlcAndroidFix"
     ],
     "ios": {
       "supportsTablet": true,
