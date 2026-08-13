@@ -17,6 +17,13 @@
             "usesCleartextTraffic": true
           }
         }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "StreamyCam saves camera snapshots and recordings to your photo library.",
+          "savePhotosPermission": "StreamyCam saves camera snapshots and recordings to your photo library."
+        }
       ]
     ],
     "ios": {

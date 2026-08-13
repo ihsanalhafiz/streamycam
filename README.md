@@ -9,6 +9,13 @@ works with any ONVIF/RTSP camera.
 - **Pan/Tilt control** — an on-screen D-pad sends ONVIF PTZ commands
   (`ContinuousMove` / `Stop`) while you hold a direction.
 - **Presets** — save the current pan/tilt position and jump back to it later.
+- **Landscape mode** — rotate the phone on the Live View screen for a
+  full-screen view; other screens stay portrait-locked.
+- **Pinch-to-zoom** — pinch and drag on the video to digitally zoom/pan
+  (the C210 has no optical zoom, so this is a client-side crop-zoom).
+- **Snapshot & recording** — capture a still frame or record a clip straight
+  from the stream; both are saved to a "StreamyCam" album in your photo
+  library.
 - **Multiple cameras** — add as many camera profiles as you want; credentials
   are stored encrypted via the OS keychain/keystore (`expo-secure-store`),
   never in plain text.
@@ -55,8 +62,10 @@ src/
   onvif/onvifClient.ts         # GetCapabilities/GetProfiles/PTZ/presets
   screens/CameraListScreen.tsx
   screens/CameraFormScreen.tsx # Add/edit camera + connection test
-  screens/LiveViewScreen.tsx   # Video player + PTZ pad + presets
+  screens/LiveViewScreen.tsx   # Video player + PTZ pad + presets + capture + landscape
   components/PTZPad.tsx        # 8-direction hold-to-move control
+  components/ZoomableVideo.tsx # Pinch-to-zoom/pan wrapper for the video view
+  media/capture.ts             # Snapshot/recording file paths + save-to-gallery
 ```
 
 ## Running it
@@ -106,6 +115,13 @@ eas build --platform ios --profile preview        # produces an installable .ipa
   8.0+) via `expo-build-properties`, because `react-native-vlc-media-player`'s
   native library requires it. Devices older than Android 8.0 can't install
   the app.
+- **Snapshots/recordings and photo library permission** — the first capture
+  prompts for photo library access (`expo-media-library`); if denied, capture
+  will fail until it's re-granted in system settings. Files land in a
+  "StreamyCam" album, not mixed into the general camera roll.
+- **Zoom** — pinch/drag on the video is a visual crop-zoom on the rendered
+  frame, not an ONVIF digital-zoom call (the C210 doesn't support one). It
+  resets automatically once you pinch back down to 1x.
 - **"Connection failed" on Test Connection"** — double check the camera
   account credentials (not your TP-Link cloud account), that ONVIF is
   enabled, and that your phone and camera are on the same network. Large
