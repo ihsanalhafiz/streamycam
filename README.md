@@ -102,6 +102,10 @@ eas build --platform ios --profile preview        # produces an installable .ipa
 
 ## Notes & troubleshooting
 
+- **Android version support** — `minSdkVersion` is pinned to 26 (Android
+  8.0+) via `expo-build-properties`, because `react-native-vlc-media-player`'s
+  native library requires it. Devices older than Android 8.0 can't install
+  the app.
 - **"Connection failed" on Test Connection"** — double check the camera
   account credentials (not your TP-Link cloud account), that ONVIF is
   enabled, and that your phone and camera are on the same network. Large
