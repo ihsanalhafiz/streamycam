@@ -6,7 +6,9 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
-    "plugins": ["react-native-vlc-media-player"],
+    "plugins": [
+      "react-native-vlc-media-player"
+    ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.streamycam.app",
@@ -30,6 +32,12 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "1da891c4-0cfa-4f44-9b7d-6681ca7843f6"
+      }
+    },
+    "owner": "ihsanalhafiz28"
   }
 }
