@@ -25,12 +25,28 @@ export function escapeXml(input: string): string {
 }
 
 /**
+ * Generates a WordArray of random bytes without going through CryptoJS's own
+ * `random()` helper. CryptoJS insists on a native `crypto.getRandomValues`/
+ * `crypto.randomBytes` source and throws if it can't find one - which is the
+ * case in plain React Native/Hermes. This nonce isn't a security boundary
+ * (it's exchanged with a device on the local network purely for WS-Security
+ * replay-uniqueness), so Math.random() is an acceptable source here.
+ */
+function randomWordArray(byteCount: number): CryptoJS.lib.WordArray {
+  const words: number[] = [];
+  for (let i = 0; i < byteCount; i += 4) {
+    words.push((Math.random() * 0x100000000) | 0);
+  }
+  return CryptoJS.lib.WordArray.create(words, byteCount);
+}
+
+/**
  * Builds a WS-Security UsernameToken header using the "PasswordDigest"
  * profile that ONVIF devices expect:
  *   digest = Base64(SHA1(nonce + created + password))
  */
 function buildSecurityHeader(creds: OnvifCredentials): string {
-  const nonceWords = CryptoJS.lib.WordArray.random(16);
+  const nonceWords = randomWordArray(16);
   const nonceBase64 = CryptoJS.enc.Base64.stringify(nonceWords);
   const created = new Date().toISOString();
 
